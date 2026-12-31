@@ -1,7 +1,7 @@
-// Góra strony: Jagoda i Kuba na zmianę co 7 s. Klik w nazwisko albo pauza zatrzymuje, przesunięcie palcem zmienia.
+// Góra strony: Jagoda i Kuba na zmianę co 7 s. Klik w nazwisko albo przesunięcie palcem od razu zmienia osobę.
 (() => {
   const hero = document.querySelector(".hero"), foto = [...hero.querySelectorAll(".foto")], cyt = [...hero.querySelectorAll("blockquote")];
-  const kto = [...hero.querySelectorAll(".kto button:not(.pauza)")], pauza = hero.querySelector(".pauza");
+  const kto = [...hero.querySelectorAll(".kto button")];
   const spokojnie = matchMedia("(prefers-reduced-motion:reduce)").matches;
   let teraz = 0;
   const pokaz = n => {
@@ -9,18 +9,13 @@
     [foto, cyt, kto].forEach(l => l.forEach((e, i) => e.classList.toggle("jest", i === teraz)));
     kto.forEach((e, i) => e.setAttribute("aria-pressed", i === teraz));
   };
-  const graj = tak => {
-    hero.classList.toggle("gra", tak); pauza.classList.toggle("stoi", !tak);
-    pauza.setAttribute("aria-label", tak ? "Zatrzymaj zmianę zdjęć" : "Wznów zmianę zdjęć");
-  };
   hero.addEventListener("animationend", e => e.animationName === "czas" && pokaz(teraz + 1));
-  kto.forEach((b, i) => b.addEventListener("click", () => { graj(false); pokaz(i); }));
-  pauza.addEventListener("click", () => graj(!hero.classList.contains("gra")));
+  kto.forEach((b, i) => b.addEventListener("click", () => pokaz(i)));
   let x = null;
   hero.addEventListener("touchstart", e => { x = e.touches[0].clientX; }, { passive: true });
-  hero.addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - x; if (Math.abs(d) > 60) { graj(false); pokaz(teraz + (d < 0 ? 1 : -1)); } }, { passive: true });
+  hero.addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - x; if (Math.abs(d) > 60) pokaz(teraz + (d < 0 ? 1 : -1)); }, { passive: true });
   const druga = foto[1].querySelector("img");
-  const start = () => requestAnimationFrame(() => { hero.classList.add("ruch"); graj(!spokojnie); });
+  const start = () => requestAnimationFrame(() => { hero.classList.add("ruch"); hero.classList.toggle("gra", !spokojnie); });
   druga.complete ? start() : ["load", "error"].forEach(z => druga.addEventListener(z, start, { once: true }));
 
   const menu = document.querySelector(".menu");
