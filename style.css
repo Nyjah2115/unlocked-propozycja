@@ -1,5 +1,6 @@
 @font-face{font-family:Archivo;src:url(fonty/archivo-latin-ext.woff2) format("woff2");font-weight:400 700;font-stretch:100% 125%;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4}
 @font-face{font-family:Archivo;src:url(fonty/archivo-latin.woff2) format("woff2");font-weight:400 700;font-stretch:100% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@media(prefers-reduced-motion:no-preference){::view-transition-group(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}}
 :root{--kobalt:#0143e9;--noc:#0d0f3f;--tusz:#0b0b0c;--szary:#55555b;--bok:32px}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -19,7 +20,7 @@ img{display:block;width:100%;height:100%}a{color:inherit;text-decoration:none}bu
 .kuba:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,10,52,.72),rgba(9,10,52,.34) 30%,transparent 52%)}
 .gorny{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:22px var(--bok)}
 .logo{display:block;width:148px;height:auto}
-h1{font-size:15px;font-weight:400;line-height:1.3}
+.gorny h1{font-size:15px;font-weight:400;line-height:1.3}
 .gorny nav{display:flex;gap:28px;margin-left:auto;font-size:15px}
 .gorny nav a,.menu nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}.gorny nav a:hover{background-size:100% 1px}
 .tel,.otworz{background:#fff;color:var(--tusz);font-size:15px;font-weight:600;line-height:20px;padding:12px 18px;white-space:nowrap}.otworz{display:none}
@@ -38,7 +39,7 @@ h1{font-size:15px;font-weight:400;line-height:1.3}
 @media(min-width:761px){.jagoda img{position:absolute;left:13vw;top:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 17vw);mask-image:linear-gradient(90deg,transparent,#000 17vw)}}
 
 .menu{border:0;padding:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--kobalt);color:#fff}
-.menu[open]{display:flex;flex-direction:column;padding:18px}.menu nav{display:grid;gap:14px;margin:auto 0;font-size:36px;font-weight:600;line-height:1.1;letter-spacing:-.02em;justify-items:start}.menu>a{font-size:20px;font-weight:600;padding:10px 0}
+.menu[open]{display:flex;flex-direction:column;padding:18px}.menu nav{display:grid;gap:clamp(6px,1.3svh,14px);margin:auto 0;padding:14px 0;font-size:clamp(23px,4.1svh,38px);font-weight:600;line-height:1.1;letter-spacing:-.02em;justify-items:start}.menu [aria-current]{opacity:.65}.menu>a{font-size:20px;font-weight:600;padding:10px 0}
 .zamknij{align-self:flex-end;background:#fff;color:var(--tusz);font-size:15px;font-weight:600;line-height:20px;padding:12px 18px}
 
 .oferty{padding:80px var(--bok) 110px}
@@ -89,20 +90,27 @@ main blockquote p{font-weight:500;line-height:1.3;letter-spacing:-.01em}main blo
 .kontakt{background:var(--kobalt);color:#fff;padding:110px var(--bok) 64px}.kontakt h2{max-width:none}
 .numer{display:block;margin:34px 0 54px -.04em;font-size:14vw;font-weight:600;font-stretch:125%;letter-spacing:-.055em;line-height:1;white-space:nowrap}
 .dane{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;font-size:18px}.dane p{max-width:360px}
-.stopka{display:flex;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;background:var(--tusz);color:#c9c9cd;font-size:14px;padding:24px var(--bok)}.stopka a+a{margin-left:22px}.stopka a:hover{color:#fff}
+.stopka{display:flex;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;background:var(--tusz);color:#c9c9cd;font-size:14px;padding:24px var(--bok)}.stopka a+a{margin-left:22px}.stopka a:hover{color:#fff}.stopka .mapa{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:16px;color:#fff;padding:14px 0 18px;border-bottom:1px solid #3a3a40}.stopka .mapa a+a{margin-left:0}.stopka .mapa a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* menu, które wraca przy przewijaniu w górę */
 .pasek{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:12px var(--bok);background:#fff;color:var(--kobalt);transform:translateY(-105%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}.pasek.widac{transform:none;box-shadow:0 1px 0 rgba(0,0,0,.12)}
 .pasek nav{display:flex;gap:28px;margin-left:auto;font-size:15px;color:var(--tusz)}.pasek nav a:hover{color:var(--kobalt)}.pasek .tel,.pasek .otworz{background:var(--kobalt);color:#fff}.pasek .tel:hover{background:var(--tusz)}.pasek .logo{width:124px}
 section[id]{scroll-margin-top:0}
 
+/* przejścia do podstron */
+.strzala{font-weight:600;color:var(--kobalt);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.strzala:hover{color:var(--tusz)}
+.dalej{margin-top:26px}.obok-guzika{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px}.wyniki .dalej{margin-top:34px}.zrodlo .strzala{white-space:nowrap}.osoby .do{display:block}
+@media(max-width:900px){.strzala{display:inline-block;padding:7px 0}}
+
 @media(max-width:1180px){.trzy,.opinie{gap:28px}.osoby{gap:44px 14px}.osoby b{font-size:16px}.lock li{grid-template-columns:19vw minmax(0,.8fr) minmax(0,1.6fr)}.zero,.cale{gap:5vw}.zero{grid-template-columns:minmax(0,1fr) minmax(0,32vw)}.pokoje li{grid-template-columns:86px 1fr}.dane{font-size:17px}}
 
-@media(max-width:1180px){:root{--bok:24px}.gorny{gap:20px}.gorny nav{gap:18px}h1{max-width:140px;font-size:14px}.slowo{width:330px}}
-@media(max-width:900px){.fotki:after{background:linear-gradient(180deg,rgba(9,9,60,.66),transparent 18%,transparent 58%,rgba(9,9,60,.9) 86%)}.gorny nav,.tel{display:none}.otworz{display:block;margin-left:auto}h1{max-width:none}.pasek nav{display:none}.pasek .tel{display:block;margin-left:auto}.pasek .otworz{margin-left:0}.pasek{gap:10px}
+@media(max-width:1180px){:root{--bok:24px}.gorny{gap:20px}.gorny nav{gap:18px}.gorny h1{max-width:140px;font-size:14px}.slowo{width:330px}}
+@media(max-width:1180px){.stopka .mapa a{padding:4px 0}.stopka p a{display:inline-block;padding:8px 0}}
+@media(max-width:1020px){.gorny nav,.gorny .tel,.pasek nav{display:none}.gorny .otworz{display:block;margin-left:auto}.pasek .tel{margin-left:auto}.pasek .otworz{display:block}.pasek{gap:10px}}
+@media(max-width:900px){.fotki:after{background:linear-gradient(180deg,rgba(9,9,60,.66),transparent 18%,transparent 58%,rgba(9,9,60,.9) 86%)}.gorny nav,.tel{display:none}.otworz{display:block;margin-left:auto}.gorny h1{max-width:none}.pasek nav{display:none}.pasek .tel{display:block;margin-left:auto}.pasek .otworz{margin-left:0}.pasek{gap:10px}
 .rzad{grid-template-columns:repeat(2,1fr);gap:32px 20px}.osoby{grid-template-columns:repeat(3,1fr)}.trzy,.opinie,.kupno{grid-template-columns:1fr;gap:44px}.scena{grid-template-columns:1fr;grid-template-rows:62fr 38fr}.kadry{order:-1}.opis{padding:24px var(--bok) 22px}.opis h2{font-size:clamp(25px,4.6vw,40px)}.podpis{margin-top:8px;font-size:14px;max-width:none}.pokoje{display:grid}.pokoje li{grid-area:1/1;opacity:0;align-content:start}.numer{margin-bottom:40px}}
 @media(max-width:760px){:root{--bok:18px}
-.gorny{padding:16px var(--bok);gap:4px 16px;flex-wrap:nowrap}.logo{width:124px}h1{position:absolute;left:var(--bok);top:52px;font-size:12.5px;max-width:122px}
+.gorny{padding:16px var(--bok);gap:4px 16px;flex-wrap:nowrap}.logo{width:124px}.gorny h1{position:absolute;left:var(--bok);top:52px;font-size:12.5px;max-width:122px}
 .jagoda img{object-position:40% 0}.kuba{background:#07080f}.kuba img{height:auto;aspect-ratio:1080/1463;transform-origin:50% 40%}
 .fotki:after{background:linear-gradient(180deg,rgba(9,9,60,.6),transparent 19%,transparent 46%,rgba(9,9,60,.88) 82%)}.kuba:after{background:linear-gradient(180deg,transparent calc(136vw - 240px),#07080f calc(136vw - 40px))}
 .slowo{right:var(--bok);width:auto;bottom:20px}.cytaty blockquote{font-size:22px}.kto{margin-top:18px}.guziki{margin-top:14px}.guziki a{flex:1;text-align:center;padding:15px 10px}.guziki .dzwon{display:block;background:none;color:#fff;box-shadow:inset 0 0 0 1px #fff}

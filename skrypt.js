@@ -1,6 +1,7 @@
 // Góra strony: Jagoda i Kuba na zmianę co 7 s. Klik w nazwisko albo przesunięcie palcem od razu zmienia osobę.
 (() => {
-  const hero = document.querySelector(".hero"), foto = [...hero.querySelectorAll(".foto")], cyt = [...hero.querySelectorAll("blockquote")];
+  const hero = document.querySelector(".hero"); if (!hero) return;
+  const foto = [...hero.querySelectorAll(".foto")], cyt = [...hero.querySelectorAll("blockquote")];
   const kto = [...hero.querySelectorAll(".kto button")];
   const spokojnie = matchMedia("(prefers-reduced-motion:reduce)").matches;
   let teraz = 0;
@@ -17,7 +18,10 @@
   const druga = foto[1].querySelector("img");
   const start = () => requestAnimationFrame(() => { hero.classList.add("ruch"); hero.classList.toggle("gra", !spokojnie); });
   druga.complete ? start() : ["load", "error"].forEach(z => druga.addEventListener(z, start, { once: true }));
+})();
 
+// Menu na cały ekran.
+(() => {
   const menu = document.querySelector(".menu");
   document.querySelectorAll(".otworz").forEach(b => b.addEventListener("click", () => menu.showModal()));
   menu.addEventListener("click", e => { if (e.target.closest("a,.zamknij")) menu.close(); });
@@ -25,10 +29,10 @@
 
 // Pasek z menu: wraca, gdy przewijasz w górę.
 (() => {
-  const pasek = document.querySelector(".pasek"), hero = document.querySelector(".hero"); let bylo = scrollY;
+  const pasek = document.querySelector(".pasek"), hero = document.querySelector(".hero, .glowa"); let bylo = scrollY;
   addEventListener("scroll", () => {
     const y = scrollY; if (Math.abs(y - bylo) < 6) return;
-    const widac = y < bylo && y > hero.offsetHeight; bylo = y;
+    const widac = y < bylo && y > Math.max(300, hero.offsetHeight); bylo = y;
     pasek.classList.toggle("widac", widac); pasek.inert = !widac;
   }, { passive: true });
 })();
@@ -61,7 +65,8 @@
 // Spacer po Radnej. Te same drzwi, wazon i poduszka są na kolejnych zdjęciach, więc kamera dojeżdża do przedmiotu na jednym
 // i odjeżdża od niego na następnym. Ramki przedmiotów są w ułamkach zdjęcia: [lewo, góra, prawo, dół].
 (() => {
-  const spacer = document.querySelector(".spacer"), kadry = spacer.querySelector(".kadry"), plotno = kadry.querySelector("canvas"), g = plotno.getContext("2d");
+  const spacer = document.querySelector(".spacer"); if (!spacer) return;
+  const kadry = spacer.querySelector(".kadry"), plotno = kadry.querySelector("canvas"), g = plotno.getContext("2d");
   const pokoje = [...spacer.querySelectorAll(".pokoje li")], spokojnie = matchMedia("(prefers-reduced-motion:reduce)").matches, maly = matchMedia("(max-width:900px)").matches;
   const SRODEK = [[.5, .5], [.5, .5], [.55, .6], [.6, .8]];
   const CIECIA = [
