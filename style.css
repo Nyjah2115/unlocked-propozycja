@@ -65,13 +65,13 @@ main p{text-wrap:pretty}
 .trzy{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
 .trzy h3{font-size:clamp(24px,2.2vw,36px);font-weight:600;letter-spacing:-.025em;line-height:1.1;color:var(--kobalt);margin-bottom:14px;text-wrap:balance}
 
-/* kamienice: spacer przy przewijaniu */
-.spacer{position:relative;height:480vh}
-.scena{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;display:grid;grid-template-columns:44fr 56fr;background:var(--kobalt);color:#fff}
-.opis{display:flex;flex-direction:column;padding:88px 4vw 40px var(--bok);min-height:0}
+/* kamienice: zwykła sekcja, nic się nie zatrzymuje przy przewijaniu */
+.radna{display:grid;grid-template-columns:44fr 56fr;gap:8px 0}
+.opis{display:flex;flex-direction:column;padding:88px 4vw 56px var(--bok);background:var(--kobalt);color:#fff;min-height:min(88vh,860px)}
 .opis h2{font-size:clamp(32px,3.7vw,66px)}.podpis{margin-top:20px;max-width:400px;font-size:16px}
-.pokoje{list-style:none;padding:0;margin:auto 0 0}.pokoje li{max-width:520px;padding:14px 0;border-top:1px solid rgba(255,255,255,.35);font-size:17px;line-height:1.4;opacity:.74;transition:opacity .4s}.pokoje .jest{opacity:1}
-.kadry{position:relative;overflow:hidden;background:#e9e7e2}.kadry canvas,.kadry img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slowa{margin-top:auto;padding-top:48px;max-width:560px}.slowa p{font-size:18px;line-height:1.5}.slowa p+p{margin-top:16px}
+.kadry{position:relative;overflow:hidden;background:#e9e7e2}.kadry img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trojka{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.trojka img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .cale{display:grid;grid-template-columns:minmax(0,30vw) minmax(0,1fr);gap:7vw;align-items:center;padding:120px var(--bok)}
 .cale h2{margin-bottom:28px;max-width:640px}.cale .yt{margin-top:22px}.yt a,.kontakt .dane a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 
@@ -109,7 +109,7 @@ section[id]{scroll-margin-top:0}
 @media(max-width:1180px){.stopka .mapa a{padding:4px 0}.stopka p a{display:inline-block;padding:8px 0}}
 @media(max-width:1020px){.gorny nav,.gorny .tel,.pasek nav{display:none}.gorny .otworz{display:block;margin-left:auto}.pasek .tel{margin-left:auto}.pasek .otworz{display:block}.pasek{gap:10px}}
 @media(max-width:900px){.fotki:after{background:linear-gradient(180deg,rgba(9,9,60,.66),transparent 18%,transparent 58%,rgba(9,9,60,.9) 86%)}.gorny nav,.tel{display:none}.otworz{display:block;margin-left:auto}.gorny h1{max-width:none}.pasek nav{display:none}.pasek .tel{display:block;margin-left:auto}.pasek .otworz{margin-left:0}.pasek{gap:10px}
-.rzad{grid-template-columns:repeat(2,1fr);gap:32px 20px}.osoby{grid-template-columns:repeat(3,1fr)}.trzy,.opinie,.kupno{grid-template-columns:1fr;gap:44px}.scena{grid-template-columns:1fr;grid-template-rows:62fr 38fr}.kadry{order:-1}.opis{padding:24px var(--bok) 22px}.opis h2{font-size:clamp(25px,4.6vw,40px)}.podpis{margin-top:8px;font-size:14px;max-width:none}.pokoje{display:grid}.pokoje li{grid-area:1/1;opacity:0;align-content:start}.numer{margin-bottom:40px}}
+.rzad{grid-template-columns:repeat(2,1fr);gap:32px 20px}.osoby{grid-template-columns:repeat(3,1fr)}.trzy,.opinie,.kupno{grid-template-columns:1fr;gap:44px}.radna{grid-template-columns:1fr;gap:0}.kadry{order:-1}.kadry img{position:static;height:auto;display:block;aspect-ratio:4/5}.opis{min-height:0;padding:40px var(--bok) 44px}.opis h2{font-size:clamp(30px,5vw,44px)}.podpis{margin-top:14px;max-width:none}.slowa{padding-top:28px}.slowa p{font-size:17px}.trojka{grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.trojka picture:first-child{grid-column:1/-1}.numer{margin-bottom:40px}}
 @media(max-width:760px){:root{--bok:18px}
 .gorny{padding:16px var(--bok);gap:4px 16px;flex-wrap:nowrap}.logo{width:124px}.gorny h1{position:absolute;left:var(--bok);top:52px;font-size:12.5px;max-width:122px}
 .jagoda img{object-position:40% 0}.kuba{background:#07080f}.kuba img{height:auto;aspect-ratio:1080/1463;transform-origin:50% 40%}
